@@ -60,7 +60,7 @@ function App() {
           <div className="mt-6 rounded-xl bg-white p-5 shadow">
             <h3 className="font-semibold">Analysis Result</h3>
             <p className="my-3 text-5xl font-bold text-indigo-950">
-              {result.score} <span className="text-xl text-gray-500">/ 100</span>
+              {result.total_score} <span className="text-xl text-gray-500">/ 100</span>
             </p>
             <p className="text-gray-600">
               Risky words: {result.risky_words.join(", ")}
