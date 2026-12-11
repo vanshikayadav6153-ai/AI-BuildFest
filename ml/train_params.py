@@ -6,7 +6,7 @@ from ml.embedder import Embedder
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import precision_recall_fscore_support
 
-from ml.snippets import SNIPPETS, PARAMS, fill
+from ml.snippets import SNIPPETS, PARAMS, fill, hard_normal
 
 TEXT_COLS = ["title", "company_profile", "description", "requirements", "benefits"]
 
@@ -37,7 +37,8 @@ def build(param, wordings, normal):
             for _ in range(30):
                 texts.append(fill(snippet))
                 labels.append(1 if name == param else 0)
-    return texts + normal, labels + [0] * len(normal)
+    extra = normal + hard_normal()
+    return texts + extra, labels + [0] * len(extra)
 
 
 def train(texts, labels, vectorizer):

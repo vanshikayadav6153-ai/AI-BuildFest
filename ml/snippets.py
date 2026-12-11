@@ -126,3 +126,24 @@ EXTRA = {
 
 for name, lines in EXTRA.items():
     SNIPPETS[name] += lines
+
+
+NORMAL = [
+    "The stipend for this internship is Rs {n} per month.",
+    "Salary: Rs {n} per month based on experience.",
+    "We offer a monthly stipend of Rs {n}.",
+    "Selected interns will be paid Rs {n} monthly.",
+    "The CTC for this role is Rs {n} per month.",
+    "Compensation is Rs {n} per month plus health insurance.",
+    "Candidates will go through a written test and an interview.",
+    "There will be two rounds of technical interviews.",
+    "No application fee is charged at any stage.",
+    "Please apply with your resume on our careers page.",
+    "Applications close at the end of this month.",
+    "Freshers with good Python skills can apply.",
+]
+
+
+def hard_normal():
+    return [line.format(n=random.choice([8000, 12000, 15000, 20000, 25000, 35000, 45000]))
+            for line in NORMAL for _ in range(15)]
