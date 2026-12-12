@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: ai-buildfest-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: FRONTEND_URL
+        fromService:
+          type: web
+          name: ai-buildfest-frontend
+          property: url
+
+  - type: web
+    name: ai-buildfest-frontend
+    runtime: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: ai-buildfest-backend
+          property: url
